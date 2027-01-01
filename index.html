@@ -265,7 +265,7 @@ async function checkSession() {
 $('#sendLink').onclick = async () => {
   const email = $('#loginEmail').value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { $('#loginMsg').textContent = 'اكتب إيميل صحيح.'; return; }
-  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href.split('#')[0] } });
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: 'https://amjdlovermessi-cloud.github.io/Code-store/' } });
   $('#loginMsg').textContent = error ? 'ما انرسل الرابط: ' + error.message : 'تم إرسال رابط الدخول لإيميلك. افتحه من نفس الجهاز.';
 };
 $('#logout').onclick = async () => { await sb.auth.signOut(); user = null; role = 'guest'; location.reload(); };
