@@ -199,14 +199,14 @@ dialog::backdrop{background:#0008}
 
 <script>
 /* ==================== إعدادات (عدّل هنا فقط) ==================== */
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';   // من Supabase > Project Settings > API
-const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';          // المفتاح العام فقط، لا تحط service_role
+const SUPABASE_URL = 'https://xtewgkfwivdonaaozbkc.supabase.co';   // من Supabase > Project Settings > API
+const SUPABASE_ANON_KEY = 'sb_publishable_auPgBHC9OjfYI8tMCkG0Jg_lJ0Uvh82';          // المفتاح العام فقط، لا تحط service_role
 const OWNER_EMAIL = 'amjedlovermessi@gmail.com';
 const WA = '9647751669317';                                // رقم الواتساب بصيغة دولية بدون +
 const PAY = ['زين كاش','سوبر كي','FIB','رصيد آسياسيل'];
 /* ============================================================== */
 
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { db: { schema: 'codestore' } });
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => Number(n || 0).toLocaleString('en-US') + ' د.ع';
